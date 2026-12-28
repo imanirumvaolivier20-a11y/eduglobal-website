@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join Our Team — EDUGLOBAL Expert Network | EDUGLOBAL Ltd</title>
+<meta name="description" content="Register for free with the EDUGLOBAL Expert Network (EEN) and be considered for project-based assignments and professional collaborations.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+<link rel="preload" as="image" href="assets/hero.jpeg" fetchpriority="high">
+
+<style>
+/* ---------- Hero wallpaper (same as other pages) ---------- */
+.hero{ position: relative; background-color: var(--navy-deep); overflow: hidden; }
+.hero-photo{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:center right; border:0;
+}
+.hero-tint{
+  position:absolute; inset:0;
+  background: linear-gradient(100deg,
+    rgba(8,29,58,0.95) 0%, rgba(8,29,58,0.86) 32%,
+    rgba(8,29,58,0.55) 62%, rgba(8,29,58,0.28) 100%);
+}
+.hero .hero-map{ opacity:0.07; }
+@media (max-width: 980px){
+  .hero-photo{ object-position:72% center; }
+  .hero-tint{
+    background: linear-gradient(180deg,
+      rgba(8,29,58,0.93) 0%, rgba(8,29,58,0.88) 55%, rgba(8,29,58,0.82) 100%);
+  }
+}
+
+/* ---------- Footer email layout ---------- */
+.footer-col a[href^="mailto:"]{ word-break:break-word; }
+.footer-col .role{ display:block; font-size:0.76rem; color:#8894a4; margin:-6px 0 12px; }
+
+/* ---------- Join page ---------- */
+.btn-register{
+  background: var(--green);
+  color:#fff;
+  font-size:1.08rem;
+  padding: 17px 38px;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 10px 26px -10px rgba(30,107,58,0.9), 0 0 0 4px rgba(255,255,255,0.14);
+}
+.btn-register:hover{ background: var(--green-deep); }
+.btn-register svg{ width:18px; height:18px; }
+
+.join-meta{
+  display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:20px;
+  color:#d6e0ec; font-size:0.92rem; font-weight:600;
+}
+.join-meta span{ display:flex; align-items:center; gap:8px; }
+.join-meta span::before{
+  content:""; width:7px; height:7px; border-radius:50%; background:#8fd3ac; flex:none;
+}
+
+.chip-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:14px; }
+.chip{
+  background:#fff; border:1px solid var(--line); border-left:4px solid var(--green);
+  padding:16px 18px; font-weight:600; color:var(--navy-deep); font-size:0.97rem;
+}
+
+.who-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.who-card{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-md);
+  padding:26px 28px;
+}
+.who-card h3{ margin-bottom:8px; }
+.who-card p{ margin:0; font-size:0.96rem; }
+
+.why-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:14px 36px; }
+.why-list li{
+  position:relative; padding-left:30px; color:var(--ink); font-size:1rem;
+}
+.why-list li::before{
+  content:""; position:absolute; left:0; top:6px; width:16px; height:9px;
+  border-left:2.5px solid var(--green); border-bottom:2.5px solid var(--green);
+  transform:rotate(-45deg);
+}
+
+.notice{
+  background:var(--navy-mist); border-left:4px solid var(--navy-deep);
+  border-radius:0 var(--radius-md) var(--radius-md) 0; padding:26px 30px;
+}
+.notice h3{ margin-bottom:12px; }
+.notice ul{ margin:0; padding-left:20px; color:var(--ink-soft); }
+.notice li{ margin-bottom:8px; font-size:0.96rem; }
+.notice li strong{ color:var(--navy-deep); }
+
+.privacy{
+  border:1px solid var(--line); border-radius:var(--radius-md); background:#fff;
+}
+.privacy summary{
+  cursor:pointer; padding:18px 24px; font-weight:600; color:var(--navy-deep); list-style:none;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.privacy summary::-webkit-details-marker{ display:none; }
+.privacy summary::after{ content:"+"; font-size:1.4rem; color:var(--green); line-height:1; }
+.privacy[open] summary::after{ content:"\2212"; }
+.privacy-body{ padding:0 24px 22px; border-top:1px solid var(--line-soft); }
+.privacy-body p, .privacy-body li{ font-size:0.92rem; }
+.privacy-body ul{ color:var(--ink-soft); padding-left:20px; margin:0 0 1em; }
+.privacy-body p{ max-width:none; }
+
+.final-cta{
+  background: var(--navy-deep); color:#fff; border-radius:var(--radius-md);
+  padding:54px 40px; text-align:center;
+}
+.final-cta h2{ color:#fff; }
+.final-cta p{ color:#c6d1de; margin:0 auto 28px; }
+
+@media (max-width: 980px){
+  .chip-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width: 760px){
+  .chip-grid, .who-grid, .why-list{ grid-template-columns:1fr; }
+  .btn-register{ width:100%; justify-content:center; padding:17px 20px; }
+  .final-cta{ padding:40px 22px; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.jpg" alt="EDUGLOBAL Ltd logo">
+      <span class="brand-text">
+        <span class="name">EDU<span>GLOBAL</span> Ltd</span>
+        <span class="tag">EMPOWERING MINDS, ENABLING CHANGE</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="values.html">Core Values</a>
+      <a href="join.html">Join Our Team</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-outline btn-sm" href="tel:+250781404874">+250 781 404 874</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO: what this is + the one thing to do -->
+  <section class="hero" style="padding: 80px 0 76px;">
+    <img class="hero-photo" src="assets/hero.jpeg" alt="" fetchpriority="high" decoding="async">
+    <div class="hero-tint" aria-hidden="true"></div>
+    <div class="hero-map" aria-hidden="true"></div>
+    <div class="container" style="position:relative; z-index:1;">
+      <div class="hero-eyebrow">Join Our Team</div>
+      <h1 style="max-width:20ch;">Join the EDUGLOBAL Expert Network</h1>
+      <p class="lede">Experienced professional or early-career graduate? Register your profile and be considered for project-based assignments and professional collaborations as they become available.</p>
+      <div class="hero-actions">
+        <a class="btn btn-register" href="https://docs.google.com/forms/d/e/1FAIpQLScWdjXx8Dq6wn_dD6rqPX0lma1IGoDnI-xJJbG58gnW8OgseA/viewform" target="_blank" rel="noopener noreferrer">
+          Register as an Expert
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="join-meta">
+        <span>Registration is free</span>
+        <span>Opens our online form</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS OF EXPERTISE -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Areas of expertise</div>
+        <h2>We welcome expertise in</h2>
+      </div>
+      <div class="chip-grid">
+        <div class="chip">Education and Training</div>
+        <div class="chip">Research and Data Analysis</div>
+        <div class="chip">Consultancy</div>
+        <div class="chip">Translation and Interpreting</div>
+        <div class="chip">Technology and Digital Solutions</div>
+        <div class="chip">Artificial Intelligence (AI) and related fields</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO CAN REGISTER -->
+  <section class="bg-paper">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Who can register</div>
+        <h2>Two groups, one network</h2>
+      </div>
+      <div class="who-grid">
+        <div class="who-card" style="background:#fff;">
+          <h3>Experienced &amp; mid-career professionals</h3>
+          <p>With relevant qualifications and experience in any of the areas above.</p>
+        </div>
+        <div class="who-card" style="background:#fff;">
+          <h3>Early-career graduates</h3>
+          <p>Interested in applying their knowledge and developing their professional experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY JOIN -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Why join EEN</div>
+        <h2>What you get from registering</h2>
+      </div>
+      <ul class="why-list">
+        <li>Become part of a growing professional network.</li>
+        <li>Have your profile considered for relevant assignments.</li>
+        <li>Access potential collaboration opportunities.</li>
+        <li>Connect your expertise with initiatives that contribute to positive change.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- IMPORTANT + PRIVACY -->
+  <section class="bg-paper">
+    <div class="container" style="max-width:860px;">
+      <div class="notice">
+        <h3>Before you register</h3>
+        <ul>
+          <li><strong>Registration is completely free.</strong></li>
+          <li>It does not guarantee employment, immediate placement, or paid assignments.</li>
+          <li>Profiles are reviewed and may be verified before you are considered for specific projects.</li>
+          <li>You may be contacted when relevant assignments or collaboration opportunities become available.</li>
+        </ul>
+      </div>
+
+      <details class="privacy" style="margin-top:22px;">
+        <summary>Privacy notice</summary>
+        <div class="privacy-body">
+          <p style="margin-top:18px;">EDUGLOBAL Ltd respects the privacy of everyone registering with the EDUGLOBAL Expert Network. Your information is used to:</p>
+          <ul>
+            <li>Review and assess your professional profile.</li>
+            <li>Verify your qualifications, experience and relevant information.</li>
+            <li>Maintain the EDUGLOBAL Expert Network database.</li>
+            <li>Contact you about relevant project-based assignments and collaboration opportunities.</li>
+          </ul>
+          <p>Access is restricted to authorised EDUGLOBAL personnel. Relevant professional information may be shared with potential project partners or clients when necessary for an opportunity, subject to your prior consent. Your information will not be sold or used for unrelated purposes.</p>
+          <p>Questions, or want to update or withdraw your registration? Email <a href="mailto:info@eduglobal-ltd.com" style="color:var(--green); font-weight:600;">info@eduglobal-ltd.com</a>.</p>
+          <p style="margin-bottom:0;">By submitting the registration form, you acknowledge that you have read and understood this privacy notice and consent to the use of your information for the purposes explained above.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="container">
+      <div class="final-cta">
+        <h2>Ready to join?</h2>
+        <p>If you meet the eligibility requirements, complete the registration form. It's free.</p>
+        <a class="btn btn-register" href="https://docs.google.com/forms/d/e/1FAIpQLScWdjXx8Dq6wn_dD6rqPX0lma1IGoDnI-xJJbG58gnW8OgseA/viewform" target="_blank" rel="noopener noreferrer">
+          Register as an Expert
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p style="margin:26px auto 0; font-size:0.92rem;">Enquiries: <a href="mailto:info@eduglobal-ltd.com" style="color:#8fd3ac; font-weight:600;">info@eduglobal-ltd.com</a> &nbsp;|&nbsp; <a href="tel:+250781404874" style="color:#8fd3ac; font-weight:600;">+250 781 404 874</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/logo.jpg" alt="EDUGLOBAL Ltd logo">
+          <span class="name">EDU<span>GLOBAL</span> Ltd</span>
+        </div>
+        <p>Empowering individuals and organisations through education, training, research, consultancy, AI solutions, and translation &amp; interpreting.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="values.html">Core Values</a>
+        <a href="join.html">Join Our Team</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+250781404874">+250 781 404 874</a>
+        <a href="mailto:info@eduglobal-ltd.com">info@eduglobal-ltd.com</a>
+        <span class="role">General enquiries</span>
+        <a href="mailto:rugerinyangeeric@eduglobal-ltd.com">rugerinyangeeric@eduglobal-ltd.com</a>
+        <span class="role">Office of the CEO</span>
+      </div>
+      <div class="footer-col">
+        <h4>Follow us</h4>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/profile.php?id=61593682513139" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.2-1.5 1.6-1.5h1.6V3.7C15.9 3.6 14.9 3.5 13.7 3.5c-2.6 0-4.4 1.6-4.4 4.5v2H6.6V13h2.7v8h4.2z"/></svg></a>
+          <a href="https://www.instagram.com/eduglobaltd/?hl=en-in" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://x.com/eduglobal_ltd" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4l7 8.4L4.3 20h2.3l5.9-6.4 4.6 6.4H21l-7.3-8.9L20.2 4h-2.3l-5.4 5.9L7.4 4H4z"/></svg></a>
+          <a href="https://www.tiktok.com/@eduglobal.ltd?_r=1&amp;_t=ZS-99JZbqpMdFM" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 3h2.2c.2 1.7 1.3 3 3.3 3.2v2.3c-1.2 0-2.4-.4-3.3-1v6.4a4.9 4.9 0 1 1-4.9-4.9c.3 0 .6 0 .9.1v2.3a2.6 2.6 0 1 0 1.8 2.5V3z"/></svg></a>
+          <a href="https://www.youtube.com/@eduglobal_ltd" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 8.2s-.2-1.5-.8-2.1c-.8-.8-1.7-.8-2.1-.9C15.3 5 12 5 12 5s-3.3 0-6.1.2c-.4 0-1.3.1-2.1.9C3.2 6.7 3 8.2 3 8.2S2.8 10 2.8 11.8v1.4C2.8 15 3 16.8 3 16.8s.2 1.5.8 2.1c.8.8 1.9.8 2.3.9C7.7 20 12 20 12 20s3.3 0 6.1-.2c.4 0 1.3-.1 2.1-.9.6-.6.8-2.1.8-2.1s.2-1.8.2-3.6v-1.4c0-1.8-.2-3.6-.2-3.6zM10 14.6V9.4l5 2.6-5 2.6z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> EDUGLOBAL Ltd. All rights reserved.</span>
+      <a class="footer-admin-link" href="admin.html">Staff portal</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
